@@ -1,23 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import Card from "./components/Card";
+import "tachyons";
+import SearchBox from "./components/SearchBox";
+import { robots } from "./components/robots";
+import { useState } from "react";
 
 function App() {
+  const [searched, setSearched] = useState("");
+
+  const handleChange = (e) => {
+    setSearched(e.target.value);
+  };
+
+  const search = robots.filter((robot) => {
+    return robot.name.toLowerCase().includes(searched.toLowerCase());
+  });
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="tc">
+      <h1 className="f1">RoboFriends</h1>
+      <SearchBox values={searched} changed={handleChange} />
+      <Card robots={search} />
     </div>
   );
 }
